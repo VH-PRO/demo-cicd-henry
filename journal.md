@@ -13,3 +13,8 @@
 - Prédiction : seul build (25) réussira. Prédiction confirmée.
 - Erreur : `Fatal error compiling: error: release version 25 not supported`
 - Cause : le compilateur Java 21 ne supporte pas la compilation vers Java 25.
+
+
+### Étape 10 — Publication sans fichier
+
+- Prédiction : le job restera vert, mais aucun artifact ne sera publié.
