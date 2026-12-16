@@ -18,3 +18,5 @@
 ### Étape 10 — Publication sans fichier
 
 - Prédiction : le job restera vert, mais aucun artifact ne sera publié.
+- Log : `Warning: No files were found with the provided path: dossier-inexistant/*.jar. No artifacts will be uploaded.`
+- Diagnostic : sans fichier correspondant, le comportement par défaut `warn` génère un avertissement sans faire échouer le job.
