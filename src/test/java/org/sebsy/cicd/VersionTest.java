@@ -91,8 +91,5 @@ class VersionTest {
       // Assert
       assertEquals("1.4.3", next.toString());
   }
-  @Test
-  void intentional_failure() {
-      assertEquals(1, 2);
-  }
+
 }
