@@ -64,8 +64,4 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
     public static boolean sameVersion(String first, String second) {
         return Objects.equals(first, second);
     }
-
-    public boolean isStable() {
-        return major > 0;
-    }
 }
