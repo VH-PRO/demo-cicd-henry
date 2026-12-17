@@ -18,6 +18,7 @@ jobs:
       contents: read
       checks: write
       issues: write
+      id-token: write
 
     strategy:
       fail-fast: false
@@ -26,12 +27,21 @@ jobs:
     steps:
       - name: Checkout du code
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - name: Configuration de Java
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
-          cache: maven  
+          cache: maven
+      - name: Cache SonarQube
+        if: matrix.java == '25'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
       - name: Compilation et tests
         run: mvn -B verify
       - name: Publication des résultats JUnit
@@ -48,6 +58,18 @@ jobs:
           name: demo-cicd-jar
           path: target/demo-cicd-*.jar
           if-no-files-found: error
+      - name: Authentification SonarQube
+        if: matrix.java == '25'
+        uses: SonarSource/sonarqube-auth-action@v1.2
+        id: auth
+
+      - name: Analyse SonarQube
+        if: matrix.java == '25'
+        run: |
+          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+            -Dsonar.organization=${{ steps.auth.outputs.organization }} \
+            -Dsonar.projectKey=${{ steps.auth.outputs.project-key }} \
+            -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
       - name: Alerte en cas d'échec sur main
         if: failure() && github.ref == 'refs/heads/main' && matrix.java == '25'
         env:
