@@ -60,9 +60,8 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
   public String toString() {
     return major + "." + minor + "." + patch;
   }
-  /** Temporary method to demonstrate a SpotBugs violation. */
   public static boolean sameVersion(String first, String second) {
-      return first == second;
+      return Objects.equals(first, second);
   }
 
 }
