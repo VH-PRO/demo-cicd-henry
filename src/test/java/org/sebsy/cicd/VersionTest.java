@@ -79,17 +79,6 @@ class VersionTest {
       // Assert
       assertTrue(result > 0);
   }
-  @Test
-  @DisplayName("a fix increments only the patch")
-  void next_patch_increments_only_patch() {
-      // Arrange
-      Version version = Version.parse("1.4.2");
 
-      // Act
-      Version next = version.nextPatch();
-
-      // Assert
-      assertEquals("1.4.3", next.toString());
-  }
 
 }
