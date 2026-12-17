@@ -10,86 +10,88 @@ import org.junit.jupiter.api.Test;
 /** Arrange / Act / Assert, one behaviour per test — the shape the labs extend. */
 class VersionTest {
 
-  @Test
-  @DisplayName("parse reads MAJOR.MINOR.PATCH")
-  void parse_reads_the_three_numbers() {
-    Version version = Version.parse("1.4.2");
+    @Test
+    @DisplayName("parse reads MAJOR.MINOR.PATCH")
+    void parse_reads_the_three_numbers() {
+        Version version = Version.parse("1.4.2");
 
-    assertEquals(1, version.major());
-    assertEquals(4, version.minor());
-    assertEquals(2, version.patch());
-  }
+        assertEquals(1, version.major());
+        assertEquals(4, version.minor());
+        assertEquals(2, version.patch());
+    }
 
-  @Test
-  @DisplayName("a feature resets the patch")
-  void next_minor_resets_the_patch() {
-    Version next = Version.parse("1.4.2").nextMinor();
+    @Test
+    @DisplayName("a feature resets the patch")
+    void next_minor_resets_the_patch() {
+        Version next = Version.parse("1.4.2").nextMinor();
 
-    assertEquals("1.5.0", next.toString());
-  }
+        assertEquals("1.5.0", next.toString());
+    }
 
-  @Test
-  @DisplayName("versions compare number by number, not as text")
-  void compare_is_numeric() {
-    assertTrue(Version.parse("1.10.0").compareTo(Version.parse("1.9.0")) > 0);
-  }
+    @Test
+    @DisplayName("versions compare number by number, not as text")
+    void compare_is_numeric() {
+        assertTrue(Version.parse("1.10.0").compareTo(Version.parse("1.9.0")) > 0);
+    }
 
-  @Test
-  @DisplayName("a malformed version is rejected, never guessed")
-  void parse_rejects_garbage() {
-    assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
-  }
+    @Test
+    @DisplayName("a malformed version is rejected, never guessed")
+    void parse_rejects_garbage() {
+        assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
+    }
 
-  @Test
-  @DisplayName("a breaking change resets minor and patch")
-  void next_major_resets_minor_and_patch() {
-      // Arrange
-      Version version = Version.parse("1.4.2");
+    @Test
+    @DisplayName("a breaking change resets minor and patch")
+    void next_major_resets_minor_and_patch() {
+        // Arrange
+        Version version = Version.parse("1.4.2");
 
-      // Act
-      Version next = version.nextMajor();
+        // Act
+        Version next = version.nextMajor();
 
-      // Assert
-      assertEquals("2.0.0", next.toString());
-  }
-  @Test
-  @DisplayName("parse accepts the zero version")
-  void parse_accepts_zero_version() {
-      // Arrange
-      String raw = "0.0.0";
+        // Assert
+        assertEquals("2.0.0", next.toString());
+    }
 
-      // Act
-      Version version = Version.parse(raw);
+    @Test
+    @DisplayName("parse accepts the zero version")
+    void parse_accepts_zero_version() {
+        // Arrange
+        String raw = "0.0.0";
 
-      // Assert
-      assertEquals(0, version.major());
-      assertEquals(0, version.minor());
-      assertEquals(0, version.patch());
-  }
-  @Test
-  @DisplayName("major version takes precedence over minor and patch")
-  void compare_major_takes_precedence() {
-      // Arrange
-      Version first = Version.parse("2.0.0");
-      Version second = Version.parse("1.99.99");
+        // Act
+        Version version = Version.parse(raw);
 
-      // Act
-      int result = first.compareTo(second);
+        // Assert
+        assertEquals(0, version.major());
+        assertEquals(0, version.minor());
+        assertEquals(0, version.patch());
+    }
 
-      // Assert
-      assertTrue(result > 0);
-  }
-  @Test
-  @DisplayName("a fix increments only the patch")
-  void next_patch_increments_only_patch() {
-      // Arrange
-      Version version = Version.parse("1.4.2");
+    @Test
+    @DisplayName("major version takes precedence over minor and patch")
+    void compare_major_takes_precedence() {
+        // Arrange
+        Version first = Version.parse("2.0.0");
+        Version second = Version.parse("1.99.99");
 
-      // Act
-      Version next = version.nextPatch();
+        // Act
+        int result = first.compareTo(second);
 
-      // Assert
-      assertEquals("1.4.3", next.toString());
-  }
+        // Assert
+        assertTrue(result > 0);
+    }
 
+    @Test
+    @DisplayName("a fix increments only the patch")
+    void next_patch_increments_only_patch() {
+        // Arrange
+        Version version = Version.parse("1.4.2");
+
+        // Act
+        Version next = version.nextPatch();
+
+        // Assert
+        assertEquals("1.4.3", next.toString());
+    }
 }
