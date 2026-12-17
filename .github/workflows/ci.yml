@@ -14,6 +14,10 @@ jobs:
     name: build (${{ matrix.java }})
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      checks: write
+
     strategy:
       fail-fast: false
       matrix:
@@ -29,6 +33,13 @@ jobs:
           cache: maven  
       - name: Compilation et tests
         run: mvn -B verify
+      - name: Publication des résultats JUnit
+        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a
+        if: always()
+        with:
+          name: Tests (JDK ${{ matrix.java }})
+          path: target/surefire-reports/*.xml
+          reporter: java-junit
       - name: Publication du JAR
         if: matrix.java == '25'
         uses: actions/upload-artifact@v7
