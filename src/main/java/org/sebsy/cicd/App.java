@@ -27,7 +27,7 @@ public final class App {
         server.createContext("/health", App::health);
         server.createContext("/version", exchange -> respond(exchange, 200, "{\"version\":\"" + version() + "\"}"));
         server.start();
-        LOG.info("demo-cicd {} listening on :{}", version(), port);
+        LOG.info("demo-cicd {} running on port {}", version(), port);
     }
 
     /**

@@ -202,6 +202,7 @@
         <version>3.10.4</version>
 
         <configuration>
+            <lineEndings>UNIX</lineEndings>
             <java>
                 <palantirJavaFormat/>
             </java>
@@ -219,4 +220,5 @@
     </plugin>
     </plugins>
   </build>
+  <!-- TP09 : expérimentation du cache Docker -->
 </project>

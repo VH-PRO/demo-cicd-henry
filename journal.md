@@ -73,3 +73,25 @@ Pour effectuer une mesure équivalente, jacoco:check
 devrait connaître les lignes ajoutées ou modifiées par
 rapport à une référence Git et les croiser avec les
 données de couverture correspondantes.
+
+
+## TP 09 — Image Docker vers GHCR
+
+### Étape 4 — Cache Docker local
+
+#### Build après modification de App.java
+
+```text
+#6 [build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-25
+#6 DONE 0.1s
+#8 [build 2/6] WORKDIR /app
+#8 CACHED
+#9 [build 3/6] COPY pom.xml .
+#9 CACHED
+#10 [build 4/6] RUN mvn -B dependency:go-offline
+#10 CACHED
+#11 [build 5/6] COPY src ./src
+#11 DONE 0.1s
+#12 [build 6/6] RUN mvn -B clean package -DskipTests
+#12 DONE 5.7s
+```
