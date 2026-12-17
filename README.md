@@ -44,3 +44,5 @@ les TP 07 à 13 qui les ajoutent. Le `// TODO (TP 08)` de `Version.java` ouvre l
 
 ## Integration continue
 Le projet est compile et teste automatiquement avec les JDK 21 et 25 via GitHub Actions.
+
+Le fichier JAR genere est disponible dans les artifacts de GitHub Actions.
