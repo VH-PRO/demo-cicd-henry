@@ -59,3 +59,17 @@
 - Log : `The following files had format violations:`
 - Diagnostic : aucun test n'a été exécuté, car Spotless intervient
   pendant validate, avant les phases compile et test.
+
+
+### Extension optionnelle — SonarQube Cloud
+
+- JaCoCo : 80,95 % des instructions de la classe Version
+  sont couvertes, le seuil de 80 % est respecté.
+- SonarQube : 0 % de couverture du code nouveau.
+- Quality Gate : Passed, car le changement comporte
+  moins de 20 nouvelles lignes.
+
+Pour effectuer une mesure équivalente, jacoco:check
+devrait connaître les lignes ajoutées ou modifiées par
+rapport à une référence Git et les croiser avec les
+données de couverture correspondantes.

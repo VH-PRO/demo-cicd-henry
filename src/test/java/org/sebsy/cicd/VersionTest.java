@@ -94,4 +94,14 @@ class VersionTest {
         // Assert
         assertEquals("1.4.3", next.toString());
     }
+
+    @Test
+    void same_version_compares_string_content() {
+        String first = new String("1.4.2");
+        String second = new String("1.4.2");
+
+        boolean result = Version.sameVersion(first, second);
+
+        assertTrue(result);
+    }
 }
