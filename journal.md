@@ -50,3 +50,12 @@
 - Log : `[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.73, but expected minimum is 0.80`
 - Verdict GitHub : les deux checks obligatoires échouent.
 - Message de blocage : `Merging is blocked due to failing merge requirements`
+
+
+### Extension optionnelle — Spotless
+
+- Prédiction : une accolade mal placée provoquera un échec dès la phase validate.
+- Résultat : BUILD FAILURE en 2,833 secondes.
+- Log : `The following files had format violations:`
+- Diagnostic : aucun test n'a été exécuté, car Spotless intervient
+  pendant validate, avant les phases compile et test.
