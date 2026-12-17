@@ -73,3 +73,75 @@ Pour effectuer une mesure équivalente, jacoco:check
 devrait connaître les lignes ajoutées ou modifiées par
 rapport à une référence Git et les croiser avec les
 données de couverture correspondantes.
+
+
+## TP 09 — Image Docker vers GHCR
+
+### Étape 4 — Cache Docker local
+
+#### Build après modification de App.java
+
+```text
+#6 [build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-25
+#6 DONE 0.1s
+#8 [build 2/6] WORKDIR /app
+#8 CACHED
+#9 [build 3/6] COPY pom.xml .
+#9 CACHED
+#10 [build 4/6] RUN mvn -B dependency:go-offline
+#10 CACHED
+#11 [build 5/6] COPY src ./src
+#11 DONE 0.1s
+#12 [build 6/6] RUN mvn -B clean package -DskipTests
+#12 DONE 5.7s
+```
+
+
+#### Build après modification du pom.xml
+
+```text
+#6 [build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-25
+#6 DONE 0.1s
+#8 [build 2/6] WORKDIR /app
+#8 CACHED
+#9 [build 3/6] COPY pom.xml .
+#9 DONE 0.1s
+#10 [build 4/6] RUN mvn -B dependency:go-offline
+#10 DONE 38.9s
+#11 [build 5/6] COPY src ./src
+#11 DONE 0.1s
+#12 [build 6/6] RUN mvn -B clean package -DskipTests
+#12 DONE 5.2s
+```
+
+Prédiction : je pensais que FROM maven serait la première instruction invalidée. En réalité, c'est COPY pom.xml.
+Lorsqu'une instruction ou le contenu d'un fichier copié change, sa couche et les couches suivantes du même étage sont reconstruites.
+Placer le téléchargement des dépendances avant la copie des sources permet donc d'économiser du temps de construction.
+
+
+
+```text
+#8 importing cache manifest from gha:2045288391976248488
+#8 DONE 0.3s
+
+#9 [build 2/6] WORKDIR /app
+#9 CACHED
+
+#10 [build 3/6] COPY pom.xml .
+#10 CACHED
+
+#11 [build 4/6] RUN mvn -B dependency:go-offline
+#11 CACHED
+
+#12 [build 5/6] COPY src ./src
+#12 DONE 3.7s
+
+#13 [build 6/6] RUN mvn -B clean package -DskipTests
+#13 DONE 5.7s
+
+#18 exporting to GitHub Actions Cache
+#18 DONE 3.9s
+```
+
+Résultat : ma prédiction est confirmée, les couches précédant COPY src sont réutilisées.
+Le cache distant permet de conserver les couches Docker entre deux runners GitHub Actions distincts.
